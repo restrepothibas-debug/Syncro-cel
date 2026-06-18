@@ -1,0 +1,87 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 222 47% 4%;
+    --foreground: 213 31% 91%;
+
+    --card: 222 47% 4%;
+    --card-foreground: 213 31% 91%;
+
+    --popover: 222 47% 4%;
+    --popover-foreground: 213 31% 91%;
+
+    --primary: 217.2 91.2% 59.8%;
+    --primary-foreground: 222.2 47.4% 1.2%;
+
+    --secondary: 222.2 47.4% 11.2%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 223 47% 11%;
+    --muted-foreground: 215.4 16.3% 56.9%;
+
+    --accent: 216 34% 17%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 216 34% 17%;
+    --input: 216 34% 17%;
+    --ring: 224.3 76.3% 48%;
+
+    --radius: 0.75rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased selection:bg-primary/30 selection:text-primary;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+  
+  /* Asegurar visibilidad de inputs en modo oscuro */
+  input, select, textarea {
+    @apply text-white placeholder:text-slate-500;
+  }
+}
+
+@layer components {
+  /* ESTÁNDARES GLOBALES DE TIPOGRAFÍA (Pilar: Diseño y Consistencia) */
+  
+  /* Títulos Principales de Módulo (H1) */
+  .h1-enterprise {
+    @apply text-3xl md:text-4xl font-black text-white tracking-tighter uppercase italic leading-tight;
+  }
+
+  /* Títulos de Sección o Tarjetas Grandes (H2) */
+  .h2-enterprise {
+    @apply text-xl md:text-2xl font-black text-white tracking-tight uppercase italic;
+  }
+
+  /* Títulos de Sub-sección o Etiquetas de Grupo (H3) */
+  .h3-enterprise {
+    @apply text-sm md:text-base font-black text-blue-500 uppercase tracking-[0.2em];
+  }
+
+  .btn-primary {
+    @apply bg-primary hover:bg-primary/90 text-white font-black py-3 px-6 rounded-2xl shadow-xl shadow-primary/20 transition-all flex items-center justify-center gap-2 active:scale-95 disabled:opacity-50 disabled:pointer-events-none uppercase text-xs tracking-widest;
+  }
+  
+  .input-field {
+    @apply w-full bg-slate-900/50 border border-slate-800 rounded-2xl px-5 py-4 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary/50 transition-all placeholder:text-slate-600 text-white backdrop-blur-sm shadow-inner;
+  }
+
+  .card {
+    @apply bg-slate-900/40 rounded-[2.5rem] border border-slate-800/50 shadow-2xl p-8 backdrop-blur-md hover:bg-slate-900/60 transition-all duration-500;
+  }
+
+  .glass-modal {
+    @apply bg-[#020617]/95 backdrop-blur-xl border border-slate-800 shadow-[0_0_50px_-12px_rgba(0,0,0,0.5)] rounded-[3rem] overflow-hidden;
+  }
+}
